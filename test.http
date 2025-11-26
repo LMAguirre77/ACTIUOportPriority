@@ -1,0 +1,13 @@
+# In the following requests the variable baseUrl is used.
+# Its value is set here.
+@baseUrl = http://localhost:4004
+
+
+
+### ------------------------------------------------------------------------
+# Check importance
+GET  {{baseUrl}}/odata/v4/importancia/obtenerImportancia(euros=1800.50,cuenta='CTA002',distribuidor='DIST004')
+Content-Type: application/json
+Authorization: Basic dXN1YXJpbzE6dXN1YXJpbzE=
+
+###

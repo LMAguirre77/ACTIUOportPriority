@@ -1,0 +1,13 @@
+applications:
+- name: servicio-importancia
+  memory: 256M
+  disk_quota: 512M
+  instances: 1
+  buildpacks:
+    - nodejs_buildpack
+  command: npm start
+  env:
+    NODE_ENV: production
+  random-route: true
+  services:
+    - servicio-importancia-cap-xsuaa

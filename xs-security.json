@@ -1,0 +1,27 @@
+{
+  "xsappname": "servicio-importancia-cap",
+  "tenant-mode": "shared",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Read",
+      "description": "Read access"
+    },
+    {
+      "name": "$XSAPPNAME.Write",
+      "description": "Write access"
+    }
+  ],
+  "authorities": [],
+  "role-templates": [
+    {
+      "name": "Reader",
+      "description": "Read-only access",
+      "scope-references": ["$XSAPPNAME.Read"]
+    },
+    {
+      "name": "Writer",
+      "description": "Read/Write access",
+      "scope-references": ["$XSAPPNAME.Read", "$XSAPPNAME.Write"]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "servicio-importancia-cap",
+  "version": "1.0.0",
+  "description": "Servicio CAP para consultar importancia",
+  "dependencies": {
+    "@sap/cds": "^9",
+    "@sap/xssec": "^4.11.2",
+    "express": "^4",
+    "@cap-js/sqlite": "^2"
+  },
+  "devDependencies": {    
+    "@sap/cds-dk": "^9"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch": "cds watch",
+    "build": "cds build",
+    "deploy": "cds deploy --to sqlite"
+  },
+  "cds": {
+    "requires": {
+      "auth": {
+        "kind": "xsuaa"
+      },
+      "db": {
+        "kind": "sqlite"
+      }
+    },
+    "[development]": {
+      "requires": {
+        "auth": {
+          "kind": "dummy"
+        },
+        "db": {
+          "kind": "sqlite"
+        }
+      }
+    }
+  }
+}

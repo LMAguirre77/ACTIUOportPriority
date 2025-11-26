@@ -3,12 +3,13 @@
   "version": "1.0.0",
   "description": "Servicio CAP para consultar importancia",
   "dependencies": {
+    "@cap-js/sqlite": "^2",
     "@sap/cds": "^9",
     "@sap/xssec": "^4.11.2",
-    "express": "^4",
-    "@cap-js/sqlite": "^2"
+    "axios": "^1.13.2",
+    "express": "^4"
   },
-  "devDependencies": {    
+  "devDependencies": {
     "@sap/cds-dk": "^9"
   },
   "scripts": {

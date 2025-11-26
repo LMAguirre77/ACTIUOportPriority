@@ -25,6 +25,9 @@ modules:
           srv-url: ${default-url}
     requires:
       []
+    properties:
+      OPTIMIZE_MEMORY: true      
 
 resources:
   []
+

@@ -6,7 +6,7 @@
 
 ### ------------------------------------------------------------------------
 # Check importance
-GET  {{baseUrl}}/odata/v4/importancia/obtenerImportancia(euros=1800.50,cuenta='CTA002',distribuidor='DIST004')
+GET  {{baseUrl}}/odata/v4/importancia/obtenerImportancia(idOportunidad='c4657251-cad6-11f0-9aed-ab7d5518fb95',euros=750.25,cuenta='CTA004',distribuidor='DIST004')
 Content-Type: application/json
 Authorization: Basic dXN1YXJpbzE6dXN1YXJpbzE=
 

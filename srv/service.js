@@ -55,7 +55,7 @@ function transco(p_importancia) {
   return externalCode;
 }
 
-module.exports = async function() {
+/*module.exports = async function() {
   const { Importancia } = this.entities;
   
   this.on('obtenerImportancia', async (req) => {
@@ -76,4 +76,47 @@ module.exports = async function() {
       req.error(404, `No se encontró importancia para: euros=${euros}, cuenta=${cuenta}, distribuidor=${distribuidor}`);
     }
   });
+}*/
+
+module.exports = async function (req, res) {
+    try {
+        const payload = req.data;
+
+        // Clonar la imagen actual
+        const updated = JSON.parse(JSON.stringify(payload.currentImage));
+
+        // Obtener el importe desde extensions
+        const importe = updated.extensions?.["A2PQS-ZZIMPORTES4"];
+
+        let nuevaCategoria = "";
+
+        // Ejemplo de reglas (modifícalas como necesites)
+        if (importe >= 1000) {
+            nuevaCategoria = "Z18";
+        } else if (importe >= 100) {
+            nuevaCategoria = "Z19";
+        } else {
+            nuevaCategoria = "Z20";
+        }
+
+        // AQUÍ SE CAMBIA EL CATEGORY A NIVEL RAÍZ
+        updated.category = nuevaCategoria;
+
+        // Estructura de respuesta para C4C v2
+        res.status(200).json({
+            data: updated,
+            noChanges: false,
+            error: [],
+            info: []
+        });
+
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({
+            error: [{
+                code: "HOOK_ERROR",
+                message: err.message
+            }]
+        });
+    }
 }
